@@ -1,4 +1,4 @@
-name: contribution snake
+﻿name: contribution snake
 
 on:
   schedule:
@@ -14,6 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # Generate snake animation from contribution graph
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -21,6 +22,7 @@ jobs:
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
+      # Deploy generated SVGs to GitHub Pages (output branch)
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
