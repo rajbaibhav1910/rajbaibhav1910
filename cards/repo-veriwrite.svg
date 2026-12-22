@@ -2,20 +2,67 @@
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.32}}
+@keyframes drawx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drawline{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes blink{0%,48%{opacity:1}50%,100%{opacity:0}}
 @keyframes nudgeup{0%,100%{transform:none}50%{transform:translate(2.5px,-2.5px)}}
-@keyframes sheen{0%{transform:translateX(-280px) skewX(-20deg)}24%,100%{transform:translateX(440px) skewX(-20deg)}}
+@keyframes sheen{0%{transform:translateX(-300px) skewX(-20deg)}22%,100%{transform:translateX(460px) skewX(-20deg)}}
+@keyframes scanslow{0%{transform:translateX(-180px)}100%{transform:translateX(940px)}}
 @keyframes flow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@keyframes ants{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(.45);opacity:.9}100%{transform:scale(2.5);opacity:0}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes dotwave{0%,60%,100%{opacity:.28;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+@keyframes beam{0%{transform:translateX(-120px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(320px);opacity:0}}
+@keyframes pipbar{0%{transform:scaleX(0);opacity:.4}12%{opacity:1}48%{transform:scaleX(1);opacity:1}78%{transform:scaleX(1);opacity:.2}100%{transform:scaleX(0);opacity:0}}
+@keyframes stage1{0%,28%{opacity:1}36%,92%{opacity:.45}100%{opacity:1}}
+@keyframes stage2{0%,22%{opacity:.45}30%,58%{opacity:1}66%,100%{opacity:.45}}
+@keyframes stage3{0%,54%{opacity:.45}62%,92%{opacity:1}100%{opacity:.45}}
+@keyframes status1{0%,28%{opacity:1}31%,100%{opacity:0}}
+@keyframes status2{0%,30%{opacity:0}33%,60%{opacity:1}63%,100%{opacity:0}}
+@keyframes status3{0%,62%{opacity:0}65%,95%{opacity:1}98%,100%{opacity:0}}
+@keyframes gridbreathe{0%,100%{opacity:.18}50%{opacity:.68}}
+@keyframes fault{0%,42%,78%,100%{fill:#39d353}50%,64%{fill:#ff5f56}68%,74%{fill:#ff8a3d}}
+@keyframes faultlink{0%,42%,78%,100%{stroke:#5fd0b0;opacity:.75}50%,68%{stroke:#ff5f56;opacity:.25}}
+@keyframes scanline{0%{transform:translateX(-10px);opacity:0}15%{opacity:.95}85%{opacity:.95}100%{transform:translateX(68px);opacity:0}}
 .r{opacity:0;animation:rise .75s cubic-bezier(.2,.7,.2,1) both;transform-box:fill-box}
 .f{opacity:0;animation:fade .8s ease-out both}
 .g{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .75s cubic-bezier(.2,.7,.2,1) both}
+.dx{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:drawx .85s cubic-bezier(.2,.7,.2,1) both}
+.dl{stroke-dasharray:900;stroke-dashoffset:900;animation:drawline 1.35s cubic-bezier(.25,.7,.25,1) both}
 .live{animation:pulse 2s ease-in-out infinite}
+.cur{animation:blink 1.05s steps(1) infinite}
 .nu{transform-box:fill-box;animation:nudgeup 2s ease-in-out infinite}
 .sh{animation:sheen 6.5s ease-in-out infinite}
-.fl{stroke-dasharray:4 5;animation:flow 1.4s linear infinite}
+.scan{animation:scanslow 9s linear infinite}
+.fl{stroke-dasharray:4 5;animation:flow 1.3s linear infinite}
+.ants{animation:ants 2.2s linear infinite}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 4.5s linear infinite}
+.pg{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
+.pp{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .4s ease-out both}
+.dw{transform-box:fill-box;animation:dotwave 1.5s ease-in-out infinite}
+.bm{animation:beam 4.5s ease-in-out infinite}
+.pb{transform-box:fill-box;transform-origin:left;animation:pipbar 6s ease-in-out infinite}
+.st1{animation:stage1 6s ease-in-out infinite}
+.st2{animation:stage2 6s ease-in-out infinite}
+.st3{animation:stage3 6s ease-in-out infinite}
+.smsg1{animation:status1 6s linear infinite}
+.smsg2{animation:status2 6s linear infinite}
+.smsg3{animation:status3 6s linear infinite}
+.gb{animation:gridbreathe 3.8s ease-in-out infinite}
+.flt{animation:fault 4.2s ease-in-out infinite}
+.fltl{animation:faultlink 4.2s ease-in-out infinite}
+.scl{animation:scanline 3.2s ease-in-out infinite}
+.static-count{display:none}
 @media (prefers-reduced-motion: reduce){
-  .r,.f,.g,.live,.nu,.fl{animation:none!important;opacity:1!important;transform:none!important}
-  .sh,.pkt{display:none}
+  .r,.f,.g,.dx,.dl,.live,.cur,.nu,.fl,.ants,.sp,.pg,.pp,.dw,.bm,.pb,.st1,.st2,.st3,.gb,.flt,.fltl,.scl{
+    animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important
+  }
+  .sh,.scan,.pkt,.pg,.bm,.scl,.smsg1,.smsg2,.anim-count{display:none!important}
+  .smsg3{animation:none!important;opacity:1!important;display:inline!important}
+  .static-count{display:inline!important}
 }
 </style><g transform="translate(8.000 0)">
 <defs>
@@ -28,14 +75,23 @@
 </defs>
 <g clip-path="url(#rc-2)">
   <rect width="285.333" height="248" fill="#0d1117"/>
-  <rect width="285.333" height="3" fill="#58a6ff" opacity="0.9"/>
+  <rect width="285.333" height="3" fill="#58a6ff" opacity="0.88"/>
+  <rect class="bm" style="animation-delay:2.80s" x="0" y="0" width="90" height="3" fill="#ffffff" opacity="0.55"/>
   <rect class="sh" style="animation-delay:1.60s" x="0" y="-20" width="84" height="288" fill="url(#gl-2)" transform="translate(-280 0)"/>
 </g>
 <rect x="0.5" y="0.5" width="284.333" height="247" rx="14" fill="none" stroke="#262c36" stroke-width="1"/>
 
 <g class="r" style="animation-delay:0.40s">
-  <rect x="22" y="29" width="7" height="7" rx="2" fill="#58a6ff"/>
+  <rect class="live" style="animation-delay:0.80s" x="22" y="29" width="7" height="7" rx="2" fill="#58a6ff"/>
   <text x="36" y="36.5" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1" fill="#8b949e">PROJECT 03</text>
+  
+<g transform="translate(162 23)">
+  <rect x="0" y="1" width="58" height="2.6" rx="1.3" fill="#2c3e50"/>
+  <rect x="0" y="6.8" width="46" height="2.6" rx="1.3" fill="#58a6ff" fill-opacity="0.75"/>
+  <rect x="0" y="12.6" width="54" height="2.6" rx="1.3" fill="#2c3e50"/>
+  <rect x="0" y="18.4" width="38" height="2.6" rx="1.3" fill="#58a6ff" fill-opacity="0.5"/>
+  <rect class="scl" x="0" y="-1" width="2.2" height="23" rx="1.1" fill="#58a6ff"/>
+</g>
   <text class="nu" x="263.3" y="38" text-anchor="end" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#58a6ff">&#8599;</text>
 
   <text x="22" y="69" font-family="Geist, system-ui, -apple-system, sans-serif" font-weight="600" font-size="20" letter-spacing="-0.4" fill="#f0f6fc">VeriWrite</text>

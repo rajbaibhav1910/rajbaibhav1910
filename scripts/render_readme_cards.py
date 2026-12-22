@@ -44,6 +44,7 @@ TS_BLUE = "#3178c6"  # GitHub language color for TypeScript
 PY_BLUE = "#3572a5"  # GitHub language color for Python
 GREEN = "#39d353"    # Activity / CI status (matches contrib-heatmap.svg)
 GREEN_MID = "#26a641"
+RED = "#ff5f56"      # Chaos fault state flash
 SLATE = "#a3b3c2"    # SakshyaVerify (coming soon, subtle neutral)
 
 W = 880
@@ -64,20 +65,67 @@ BASE_CSS = """
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.32}}
+@keyframes drawx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drawline{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes blink{0%,48%{opacity:1}50%,100%{opacity:0}}
 @keyframes nudgeup{0%,100%{transform:none}50%{transform:translate(2.5px,-2.5px)}}
-@keyframes sheen{0%{transform:translateX(-280px) skewX(-20deg)}24%,100%{transform:translateX(440px) skewX(-20deg)}}
+@keyframes sheen{0%{transform:translateX(-300px) skewX(-20deg)}22%,100%{transform:translateX(460px) skewX(-20deg)}}
+@keyframes scanslow{0%{transform:translateX(-180px)}100%{transform:translateX(940px)}}
 @keyframes flow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@keyframes ants{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(.45);opacity:.9}100%{transform:scale(2.5);opacity:0}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes dotwave{0%,60%,100%{opacity:.28;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+@keyframes beam{0%{transform:translateX(-120px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(320px);opacity:0}}
+@keyframes pipbar{0%{transform:scaleX(0);opacity:.4}12%{opacity:1}48%{transform:scaleX(1);opacity:1}78%{transform:scaleX(1);opacity:.2}100%{transform:scaleX(0);opacity:0}}
+@keyframes stage1{0%,28%{opacity:1}36%,92%{opacity:.45}100%{opacity:1}}
+@keyframes stage2{0%,22%{opacity:.45}30%,58%{opacity:1}66%,100%{opacity:.45}}
+@keyframes stage3{0%,54%{opacity:.45}62%,92%{opacity:1}100%{opacity:.45}}
+@keyframes status1{0%,28%{opacity:1}31%,100%{opacity:0}}
+@keyframes status2{0%,30%{opacity:0}33%,60%{opacity:1}63%,100%{opacity:0}}
+@keyframes status3{0%,62%{opacity:0}65%,95%{opacity:1}98%,100%{opacity:0}}
+@keyframes gridbreathe{0%,100%{opacity:.18}50%{opacity:.68}}
+@keyframes fault{0%,42%,78%,100%{fill:#39d353}50%,64%{fill:#ff5f56}68%,74%{fill:#ff8a3d}}
+@keyframes faultlink{0%,42%,78%,100%{stroke:#5fd0b0;opacity:.75}50%,68%{stroke:#ff5f56;opacity:.25}}
+@keyframes scanline{0%{transform:translateX(-10px);opacity:0}15%{opacity:.95}85%{opacity:.95}100%{transform:translateX(68px);opacity:0}}
 .r{opacity:0;animation:rise .75s cubic-bezier(.2,.7,.2,1) both;transform-box:fill-box}
 .f{opacity:0;animation:fade .8s ease-out both}
 .g{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:grow .75s cubic-bezier(.2,.7,.2,1) both}
+.dx{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:drawx .85s cubic-bezier(.2,.7,.2,1) both}
+.dl{stroke-dasharray:900;stroke-dashoffset:900;animation:drawline 1.35s cubic-bezier(.25,.7,.25,1) both}
 .live{animation:pulse 2s ease-in-out infinite}
+.cur{animation:blink 1.05s steps(1) infinite}
 .nu{transform-box:fill-box;animation:nudgeup 2s ease-in-out infinite}
 .sh{animation:sheen 6.5s ease-in-out infinite}
-.fl{stroke-dasharray:4 5;animation:flow 1.4s linear infinite}
+.scan{animation:scanslow 9s linear infinite}
+.fl{stroke-dasharray:4 5;animation:flow 1.3s linear infinite}
+.ants{animation:ants 2.2s linear infinite}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 4.5s linear infinite}
+.pg{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
+.pp{transform-box:fill-box;transform-origin:center;opacity:0;animation:pop .4s ease-out both}
+.dw{transform-box:fill-box;animation:dotwave 1.5s ease-in-out infinite}
+.bm{animation:beam 4.5s ease-in-out infinite}
+.pb{transform-box:fill-box;transform-origin:left;animation:pipbar 6s ease-in-out infinite}
+.st1{animation:stage1 6s ease-in-out infinite}
+.st2{animation:stage2 6s ease-in-out infinite}
+.st3{animation:stage3 6s ease-in-out infinite}
+.smsg1{animation:status1 6s linear infinite}
+.smsg2{animation:status2 6s linear infinite}
+.smsg3{animation:status3 6s linear infinite}
+.gb{animation:gridbreathe 3.8s ease-in-out infinite}
+.flt{animation:fault 4.2s ease-in-out infinite}
+.fltl{animation:faultlink 4.2s ease-in-out infinite}
+.scl{animation:scanline 3.2s ease-in-out infinite}
+.static-count{display:none}
 @media (prefers-reduced-motion: reduce){
-  .r,.f,.g,.live,.nu,.fl{animation:none!important;opacity:1!important;transform:none!important}
-  .sh,.pkt{display:none}
+  .r,.f,.g,.dx,.dl,.live,.cur,.nu,.fl,.ants,.sp,.pg,.pp,.dw,.bm,.pb,.st1,.st2,.st3,.gb,.flt,.fltl,.scl{
+    animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important
+  }
+  .sh,.scan,.pkt,.pg,.bm,.scl,.smsg1,.smsg2,.anim-count{display:none!important}
+  .smsg3{animation:none!important;opacity:1!important;display:inline!important}
+  .static-count{display:inline!important}
 }
 """
 
@@ -107,8 +155,11 @@ def svg_wrap(w, h, body, fonts, label, left=0, right=0, bottom=BOTTOM):
     css = font_face(fonts) + BASE_CSS
     if os.environ.get("STATIC") == "1":
         css += (
-            ".r,.f,.g,.live,.nu,.fl{animation:none!important;opacity:1!important;transform:none!important}"
-            ".sh,.pkt{display:none}"
+            ".r,.f,.g,.dx,.dl,.live,.cur,.nu,.fl,.ants,.sp,.pg,.pp,.dw,.bm,.pb,.st1,.st2,.st3,.gb,.flt,.fltl,.scl{"
+            "animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}"
+            ".sh,.scan,.pkt,.pg,.bm,.scl,.smsg1,.smsg2,.anim-count{display:none!important}"
+            ".smsg3{animation:none!important;opacity:1!important;display:inline!important}"
+            ".static-count{display:inline!important}"
         )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w:.3f}" height="{total_h}" '
@@ -130,6 +181,30 @@ def write(name, content):
 
 def d(sec):
     return f'style="animation-delay:{sec:.2f}s"'
+
+
+def count_up(val, x, y, attrs, begin=0.25, dur=1.05, frames=16, suffix_svg=""):
+    """SMIL integer count-up that works inside GitHub <img>, with reduced-motion static fallback."""
+    static = f'<text class="static-count" x="{x}" y="{y}" {attrs}>{val:,}{suffix_svg}</text>'
+    if os.environ.get("STATIC") == "1" or val == 0:
+        return f'<text x="{x}" y="{y}" {attrs}>{val:,}{suffix_svg}</text>'
+    steps = []
+    seen = set()
+    for i in range(frames + 1):
+        eased = 1 - (1 - i / frames) ** 3
+        cur = val if i == frames else round(val * eased)
+        # Keep strictly monotonic frames without spamming duplicate values
+        if cur in seen and i < frames:
+            continue
+        seen.add(cur)
+        on = begin + dur * i / frames
+        next_on = begin + dur * (i + 1) / frames
+        off = "" if i == frames else f'<set attributeName="opacity" to="0" begin="{next_on:.3f}s"/>'
+        steps.append(
+            f'<text x="{x}" y="{y}" {attrs} opacity="0">{cur:,}{suffix_svg}'
+            f'<set attributeName="opacity" to="1" begin="{on:.3f}s"/>{off}</text>'
+        )
+    return f'<g class="anim-count">{"".join(steps)}</g>{static}'
 
 
 def mono_chip_row(items, x0, y0, max_w, font_size=11.5, pad_x=10, h=24, gap_x=7, gap_y=7,
@@ -155,39 +230,69 @@ def mono_chip_row(items, x0, y0, max_w, font_size=11.5, pad_x=10, h=24, gap_x=7,
     return "".join(parts)
 
 
-# ---- 1 · Hero Card -----------------------------------------------------------
+# ---- 1 · Hero Card (Live Infrastructure Console) -----------------------------
 def hero():
     h = 344
     tools = ["AWS", "Docker", "Terraform", "Python", "GitHub Actions", "Linux"]
 
+    # Breathing telemetry dot matrix behind the pipeline console
     dots = []
     for row in range(10):
         for col in range(12):
             cx = 524 + col * 30
             cy = 28 + row * 32
             if cx < W - 20:
-                dots.append(f'<circle cx="{cx}" cy="{cy}" r="1" fill="{FAINT}" opacity="0.38"/>')
+                if (row * 3 + col * 5) % 7 == 0:
+                    delay = ((row + col) * 0.37) % 3.5
+                    dots.append(
+                        f'<circle class="gb" style="animation-delay:{delay:.2f}s" '
+                        f'cx="{cx}" cy="{cy}" r="1.4" fill="{TEAL}"/>'
+                    )
+                else:
+                    dots.append(f'<circle cx="{cx}" cy="{cy}" r="1" fill="{FAINT}" opacity="0.35"/>')
 
     px, py, pw, ph = 566, 40, 272, 264
     nodes = [
-        ("01", "SOURCE", "Python  ·  TS  ·  YAML", AMBER, 0.35),
-        ("02", "CI / CD", "GitHub Actions", TEAL, 0.50),
-        ("03", "RUNTIME", "Docker  ·  AWS  ·  Terraform", GREEN, 0.65),
+        ("01", "SOURCE", "Python  ·  TS  ·  YAML", AMBER, "st1", 0.32),
+        ("02", "CI / CD", "GitHub Actions", TEAL, "st2", 0.46),
+        ("03", "RUNTIME", "Docker  ·  AWS  ·  Terraform", GREEN, "st3", 0.60),
     ]
     node_svg = []
     nx, nw, nh = px + 18, pw - 36, 52
-    for idx, (num, title, sub, acc, delay) in enumerate(nodes):
+    for idx, (num, title, sub, acc, st_cls, delay) in enumerate(nodes):
         ny = py + 48 + idx * 66
+        extra_icon = ""
+        if idx == 1:
+            # Tiny spinning build gear/crosshair on CI/CD stage + animated progress bar
+            gx, gy = nx + nw - 19, ny + 26
+            extra_icon = (
+                f'<g transform="translate({gx} {gy})">'
+                f'<g class="sp">'
+                f'<circle r="6.5" fill="none" stroke="{TEAL}" stroke-width="1.3" stroke-dasharray="2.4 2.6"/>'
+                f'<circle r="2.2" fill="{TEAL}"/>'
+                f'</g></g>'
+                f'<rect x="{nx + 16}" y="{ny + nh - 5}" width="{nw - 48}" height="2" rx="1" fill="{RULE}"/>'
+                f'<rect class="pb" x="{nx + 16}" y="{ny + nh - 5}" width="{nw - 48}" height="2" rx="1" fill="{TEAL}"/>'
+            )
+        elif idx == 2:
+            # Expanding sonar heartbeat ring on runtime node
+            rx, ry = nx + nw - 19, ny + 26
+            extra_icon = (
+                f'<circle class="pg" cx="{rx}" cy="{ry}" r="4.5" fill="none" stroke="{GREEN}" stroke-width="1.2"/>'
+                f'<circle cx="{rx}" cy="{ry}" r="3.4" fill="{GREEN}"/>'
+            )
         node_svg.append(
             f'<g class="r" {d(delay)}>'
+            f'<g class="{st_cls}">'
             f'<rect x="{nx}" y="{ny}" width="{nw}" height="{nh}" rx="8" '
             f'fill="{BG}" stroke="{BORDER}" stroke-width="1"/>'
-            f'<rect x="{nx}" y="{ny + 12}" width="3" height="{nh - 24}" rx="1.5" fill="{acc}"/>'
+            f'<rect x="{nx}" y="{ny + 11}" width="3" height="{nh - 22}" rx="1.5" fill="{acc}"/>'
             f'<text x="{nx + 16}" y="{ny + 22}" font-family="{MONO}" font-size="11" '
             f'letter-spacing="1" fill="{MUTED}">{escape(num)}  {escape(title)}</text>'
             f'<text x="{nx + 16}" y="{ny + 40}" font-family="{MONO}" font-size="11.5" '
             f'fill="{INK}">{escape(sub)}</text>'
-            f"</g>"
+            f'{extra_icon}'
+            f"</g></g>"
         )
         if idx < len(nodes) - 1:
             lx = nx + nw / 2
@@ -196,11 +301,11 @@ def hero():
             node_svg.append(
                 f'<line class="fl" x1="{lx}" y1="{y1}" x2="{lx}" y2="{y2}" '
                 f'stroke="{FAINT}" stroke-width="1.3"/>'
-                f'<circle class="pkt" cx="{lx}" cy="{y1}" r="2.5" fill="{acc}">'
-                f'<animate attributeName="cy" values="{y1};{y2}" dur="1.6s" '
-                f'begin="{0.8 + idx * 0.45:.2f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values="0;1;1;0" dur="1.6s" '
-                f'begin="{0.8 + idx * 0.45:.2f}s" repeatCount="indefinite"/>'
+                f'<circle class="pkt" cx="{lx}" cy="{y1}" r="2.6" fill="{acc}">'
+                f'<animate attributeName="cy" values="{y1};{y2};{y2}" keyTimes="0;0.35;1" dur="6s" '
+                f'begin="{1.5 + idx * 1.9:.2f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.28;0.35;1" dur="6s" '
+                f'begin="{1.5 + idx * 1.9:.2f}s" repeatCount="indefinite"/>'
                 f"</circle>"
             )
 
@@ -208,13 +313,18 @@ def hero():
 <defs>
   <clipPath id="hero-clip"><rect width="{W}" height="{h}" rx="14"/></clipPath>
   <radialGradient id="amber-glow" cx="12%" cy="18%" r="55%">
-    <stop offset="0" stop-color="{AMBER}" stop-opacity="0.11"/>
+    <stop offset="0" stop-color="{AMBER}" stop-opacity="0.13"/>
     <stop offset="1" stop-color="{BG}" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="teal-glow" cx="88%" cy="82%" r="48%">
-    <stop offset="0" stop-color="{TEAL}" stop-opacity="0.08"/>
+    <stop offset="0" stop-color="{TEAL}" stop-opacity="0.10"/>
     <stop offset="1" stop-color="{BG}" stop-opacity="0"/>
   </radialGradient>
+  <linearGradient id="scan-grad" x1="0" x2="1">
+    <stop offset="0" stop-color="{AMBER}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{TEAL}" stop-opacity="0.06"/>
+    <stop offset="1" stop-color="{AMBER}" stop-opacity="0"/>
+  </linearGradient>
   <linearGradient id="name-shine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="540" y2="0">
     <stop offset="0" stop-color="{INK}"/>
     <stop offset=".40" stop-color="{INK}"/>
@@ -230,7 +340,9 @@ def hero():
   <rect width="{W}" height="{h}" fill="url(#amber-glow)"/>
   <rect width="{W}" height="{h}" fill="url(#teal-glow)"/>
   {''.join(dots)}
+  <rect class="scan" x="0" y="0" width="160" height="{h}" fill="url(#scan-grad)"/>
   <rect x="0" y="0" width="{W}" height="3" fill="{AMBER}" opacity="0.85"/>
+  <rect class="bm" x="0" y="0" width="140" height="3" fill="{TEAL}"/>
 </g>
 <rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="14" fill="none" stroke="{BORDER}" stroke-width="1"/>
 
@@ -249,8 +361,8 @@ def hero():
 {mono_chip_row(tools, 44, 246, 488, font_size=11.5, pad_x=10, h=25, gap_x=7, gap_y=7, delay=0.45)}
 
 <g class="f" {d(0.75)}>
-  <text x="44" y="310" font-family="{MONO}" font-size="12.5" fill="{MUTED}">github.com/rajbaibhav1910</text>
-  <text class="nu" x="252" y="310" font-family="{MONO}" font-size="13" fill="{AMBER}">&#8599;</text>
+  <text x="44" y="310" font-family="{MONO}" font-size="12.5" fill="{MUTED}">github.com/rajbaibhav1910<tspan class="cur" fill="{AMBER}">_</tspan></text>
+  <text class="nu" x="260" y="310" font-family="{MONO}" font-size="13" fill="{AMBER}">&#8599;</text>
 </g>
 
 <g class="f" {d(0.25)}>
@@ -265,7 +377,9 @@ def hero():
   {''.join(node_svg)}
   <g class="f" {d(0.85)}>
     <circle class="live" cx="{px + 24}" cy="{py + ph - 17}" r="3.5" fill="{GREEN}"/>
-    <text x="{px + 36}" y="{py + ph - 13}" font-family="{MONO}" font-size="11" fill="{MUTED}">build  ·  test  ·  deploy</text>
+    <text class="smsg1" x="{px + 36}" y="{py + ph - 13}" font-family="{MONO}" font-size="11" fill="{AMBER}">stage 1: source push</text>
+    <text class="smsg2" x="{px + 36}" y="{py + ph - 13}" font-family="{MONO}" font-size="11" fill="{TEAL}">stage 2: build + test</text>
+    <text class="smsg3" x="{px + 36}" y="{py + ph - 13}" font-family="{MONO}" font-size="11" fill="{GREEN}">build  ·  test  ·  deploy</text>
   </g>
 </g>
 """
@@ -281,7 +395,7 @@ def hero():
     )
 
 
-# ---- 2 · Section Titles (dark + light for <picture>) -------------------------
+# ---- 2 · Section Titles (animated draw-in + blinking cursor) -----------------
 def section_title(slug, heading, cmd, accent, theme):
     h = 52
     if theme == "dark":
@@ -294,10 +408,11 @@ def section_title(slug, heading, cmd, accent, theme):
         rule = "#d1d9e0"
     body = f"""
 <g class="r" {d(0.08)}>
-  <rect x="2" y="18" width="7" height="7" rx="2" fill="{accent}"/>
+  <rect class="live" x="2" y="18" width="7" height="7" rx="2" fill="{accent}"/>
   <text x="18" y="27" font-family="{SANS}" font-weight="600" font-size="22" letter-spacing="-0.4" fill="{fg}">{escape(heading)}</text>
-  <text x="{W - 2}" y="25" text-anchor="end" font-family="{MONO}" font-size="12" fill="{muted}">{escape(cmd)}</text>
-  <line x1="2" y1="40" x2="{W - 2}" y2="40" stroke="{rule}" stroke-width="1"/>
+  <text x="{W - 2}" y="25" text-anchor="end" font-family="{MONO}" font-size="12" fill="{muted}">{escape(cmd)}<tspan class="cur" fill="{accent}">_</tspan></text>
+  <rect class="dx" {d(0.18)} x="2" y="39" width="{W - 4}" height="1" fill="{rule}"/>
+  <rect class="dx" {d(0.28)} x="2" y="39" width="72" height="1.5" fill="{accent}"/>
 </g>
 """
     write(
@@ -306,7 +421,7 @@ def section_title(slug, heading, cmd, accent, theme):
     )
 
 
-# ---- 3 · Monthly Activity Card (real sparse-friendly data) -------------------
+# ---- 3 · Monthly Activity Card (count-up + sparkline + peak beacon) ----------
 def activity(data):
     h = 320
     days = data["days"]
@@ -322,7 +437,6 @@ def activity(data):
         else "none yet"
     )
 
-    # Group by YYYY-MM and take the latest 12 months
     monthly_map = {}
     for x in days:
         key = x["date"][:7]
@@ -330,7 +444,6 @@ def activity(data):
     monthly = [{"month": k, "total": v} for k, v in sorted(monthly_map.items())][-12:]
 
     max_val = max((m["total"] for m in monthly), default=0)
-    # Round axis top up cleanly for honest, uncluttered gridlines
     if max_val <= 10:
         axis_top = max(max_val, 4)
     elif max_val <= 40:
@@ -342,7 +455,6 @@ def activity(data):
 
     peak = max((m for m in monthly if m["total"] > 0), key=lambda m: m["total"], default=None)
 
-    # Chart geometry
     x0, x1 = 62, 598
     base_y = 258
     max_h = 132
@@ -350,7 +462,6 @@ def activity(data):
     n = len(monthly)
     bw = (x1 - x0 - gap * (n - 1)) / n if n else 28
 
-    # Subtle horizontal gridlines (0, mid, top)
     grid = []
     for frac in (0.0, 0.5, 1.0):
         gy = base_y - frac * max_h
@@ -363,16 +474,20 @@ def activity(data):
         )
 
     bars = []
+    pts = []
+    dots_svg = []
+    beacon_svg = ""
     for i, m in enumerate(monthly):
         cnt = m["total"]
         is_partial = i == n - 1
         is_peak = peak is not None and m is peak
         bx = x0 + i * (bw + gap)
+        cx = bx + bw / 2
         lbl = dt.date.fromisoformat(m["month"] + "-01").strftime("%b")
         delay = 0.25 + i * 0.055
 
         if cnt == 0:
-            # Grounded subtle tick for zero months so sparse history looks intentional
+            py = base_y - 2
             bars.append(
                 f'<rect class="f" style="animation-delay:{delay:.2f}s" '
                 f'x="{bx:.1f}" y="{base_y - 3}" width="{bw:.1f}" height="3" rx="1.5" '
@@ -380,24 +495,51 @@ def activity(data):
             )
         else:
             bh = max(6, round(cnt / axis_top * max_h))
+            py = base_y - bh
             fill = TEAL if is_peak else (AMBER if is_partial else GREEN_MID)
             val_color = TEAL if is_peak else (AMBER if is_partial else INK_BODY)
             bars.append(
                 f'<rect class="g" style="animation-delay:{delay:.2f}s" '
-                f'x="{bx:.1f}" y="{base_y - bh}" width="{bw:.1f}" height="{bh}" rx="4" '
+                f'x="{bx:.1f}" y="{py}" width="{bw:.1f}" height="{bh}" rx="4" '
                 f'fill="{fill}"><title>{lbl}: {cnt} contribution{"s" if cnt != 1 else ""}</title></rect>'
-                f'<text class="f" style="animation-delay:{delay + 0.28:.2f}s" '
-                f'x="{bx + bw / 2:.1f}" y="{base_y - bh - 7}" text-anchor="middle" '
+                f'<text class="f" style="animation-delay:{delay + 0.30:.2f}s" '
+                f'x="{cx:.1f}" y="{py - 11}" text-anchor="middle" '
                 f'font-family="{MONO}" font-size="10.5" fill="{val_color}">{cnt}</text>'
+            )
+            if is_peak:
+                beacon_svg = (
+                    f'<circle class="pg" style="animation-delay:1.3s" cx="{cx:.1f}" cy="{py + 3:.1f}" '
+                    f'r="6" fill="none" stroke="{TEAL}" stroke-width="1.3"/>'
+                )
+            if is_partial:
+                bars.append(
+                    f'<rect class="live" x="{bx + 2:.1f}" y="{py:.1f}" width="{bw - 4:.1f}" '
+                    f'height="2.5" rx="1.2" fill="#ffd2ad"/>'
+                )
+
+        pts.append((cx, py))
+        if cnt > 0:
+            dots_svg.append(
+                f'<circle class="pp" style="animation-delay:{0.9 + i * 0.06:.2f}s" '
+                f'cx="{cx:.1f}" cy="{py:.1f}" r="2.6" fill="{BG}" stroke="{TEAL if is_peak else (AMBER if is_partial else INK)}" stroke-width="1.4"/>'
             )
 
         bars.append(
             f'<text class="f" style="animation-delay:{delay:.2f}s" '
-            f'x="{bx + bw / 2:.1f}" y="{base_y + 20}" text-anchor="middle" '
+            f'x="{cx:.1f}" y="{base_y + 20}" text-anchor="middle" '
             f'font-family="{MONO}" font-size="11" fill="{INK_BODY if (is_peak or is_partial) else MUTED}">{lbl}</text>'
         )
 
-    # Legend under bars
+    # Smooth polyline trend curve swept left-to-right over the bars
+    trend_path = ""
+    if pts:
+        d_str = "M " + " L ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+        trend_path = (
+            f'<path class="dl" style="animation-delay:0.85s" d="{d_str}" '
+            f'fill="none" stroke="{INK}" stroke-opacity="0.32" stroke-width="1.4" '
+            f'stroke-linejoin="round" stroke-linecap="round"/>'
+        )
+
     leg_y = 300
     legend = (
         f'<g class="f" {d(0.9)}>'
@@ -410,23 +552,30 @@ def activity(data):
         f"</g>"
     )
 
-    # Right stats column
     sx = 640
     streak_lbl = "current streak · also longest" if (cur_streak >= long_streak and cur_streak > 0) else f"current streak · longest {long_streak}d"
     stats = [
-        (f"{cur_streak}", " days", streak_lbl, AMBER),
-        (f"{long_streak}", " days", "longest streak this year", TEAL),
-        (f"{active_days}", f" / {total_days}", f"active · best {best_day['count']} ({best_date_lbl})", GREEN),
+        (cur_streak, " days", streak_lbl, AMBER),
+        (long_streak, " days", "longest streak this year", TEAL),
+        (active_days, f" / {total_days}", f"active · best {best_day['count']} ({best_date_lbl})", GREEN),
     ]
     side = [f'<line x1="620" y1="36" x2="620" y2="{h - 32}" stroke="{RULE}" stroke-width="1"/>']
     for i, (num, suf, desc, acc) in enumerate(stats):
         sy = 86 + i * 82
+        num_svg = count_up(
+            num,
+            sx + 14,
+            sy,
+            f'font-family="{SANS}" font-weight="600" font-size="30" letter-spacing="-0.8" fill="{INK}"',
+            begin=0.5 + i * 0.14,
+            dur=0.85,
+            frames=12,
+            suffix_svg=f'<tspan font-family="{MONO}" font-weight="400" font-size="13.5" fill="{MUTED}">{escape(suf)}</tspan>',
+        )
         side.append(
             f'<g class="r" {d(0.45 + i * 0.14)}>'
             f'<rect x="{sx}" y="{sy - 26}" width="3" height="28" rx="1.5" fill="{acc}" opacity="0.9"/>'
-            f'<text x="{sx + 14}" y="{sy}" font-family="{SANS}" font-weight="600" font-size="30" '
-            f'letter-spacing="-0.8" fill="{INK}">{escape(num)}'
-            f'<tspan font-family="{MONO}" font-weight="400" font-size="13.5" fill="{MUTED}">{escape(suf)}</tspan></text>'
+            f'{num_svg}'
             f'<text x="{sx + 14}" y="{sy + 21}" font-family="{MONO}" font-size="10.8" fill="{MUTED}">{escape(desc)}</text>'
             f"</g>"
         )
@@ -439,6 +588,17 @@ def activity(data):
         e_lbl = dt.date.fromisoformat(days[-1]["date"]).strftime("%b %Y")
         range_lbl = f"{s_lbl} - {e_lbl}"
 
+    headline_svg = count_up(
+        total,
+        38,
+        88,
+        f'font-family="{SANS}" font-weight="600" font-size="38" letter-spacing="-1.2" fill="{INK}"',
+        begin=0.18,
+        dur=1.1,
+        frames=18,
+        suffix_svg=f' <tspan font-weight="400" font-size="22" fill="{MUTED}">contributions in the last year</tspan>',
+    )
+
     body = f"""
 <defs>
   <clipPath id="act-clip"><rect width="{W}" height="{h}" rx="14"/></clipPath>
@@ -446,16 +606,20 @@ def activity(data):
 <g clip-path="url(#act-clip)">
   <rect width="{W}" height="{h}" fill="{BG}"/>
   <rect width="{W}" height="3" fill="{GREEN}" opacity="0.85"/>
+  <rect class="bm" style="animation-delay:0.8s" x="0" y="0" width="160" height="3" fill="{TEAL}"/>
 </g>
 <rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="14" fill="none" stroke="{BORDER}" stroke-width="1"/>
 
 <g class="f" {d(0.1)}>
   <text x="38" y="46" font-family="{MONO}" font-size="11.5" letter-spacing="1" fill="{MUTED}">MONTHLY CONTRIBUTIONS  ·  {escape(range_lbl.upper())}</text>
-  <text x="38" y="88" font-family="{SANS}" font-weight="600" font-size="38" letter-spacing="-1.2" fill="{INK}">{total:,} <tspan font-weight="400" font-size="22" fill="{MUTED}">contributions in the last year</tspan></text>
+  {headline_svg}
 </g>
 
 {''.join(grid)}
 {''.join(bars)}
+{trend_path}
+{beacon_svg}
+{''.join(dots_svg)}
 {legend}
 {''.join(side)}
 """
@@ -471,12 +635,51 @@ def activity(data):
     )
 
 
-# ---- 4 · Project Cards (3-in-a-row seamless grid) ----------------------------
+# ---- 4 · Project Micro-Widgets (unique animation per repo!) ------------------
+def project_widget(slug):
+    """Tiny 76x22 animated domain signature placed safely in the header slot (x=156..232, y=22..44)."""
+    if slug == "smartgram-pro":
+        # GIS Asset Radar: 3 linked village pins with staggered sonar pings
+        return f"""
+<g transform="translate(158 22)">
+  <polygon points="10,16 36,4 64,14 42,20" fill="{TEAL}" fill-opacity="0.08" stroke="{TEAL}" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <circle class="pg" style="animation-delay:0.0s" cx="10" cy="16" r="3.2" fill="none" stroke="{TEAL}" stroke-width="1"/>
+  <circle class="pg" style="animation-delay:0.75s" cx="36" cy="4" r="3.2" fill="none" stroke="{TEAL}" stroke-width="1"/>
+  <circle class="pg" style="animation-delay:1.5s" cx="64" cy="14" r="3.2" fill="none" stroke="{TEAL}" stroke-width="1"/>
+  <circle cx="10" cy="16" r="2.1" fill="{TEAL}"/>
+  <circle cx="36" cy="4" r="2.1" fill="{TEAL}"/>
+  <circle cx="64" cy="14" r="2.1" fill="{TEAL}"/>
+</g>"""
+    if slug == "chaos-engineering-simulator":
+        # Circuit Breaker Mini-Sim: auth -> payment -> inventory fault/trip/recover cycle
+        return f"""
+<g transform="translate(158 22)">
+  <line x1="12" y1="11" x2="34" y2="11" stroke="{TEAL}" stroke-width="1.2" stroke-opacity="0.7"/>
+  <line class="fltl" x1="38" y1="11" x2="62" y2="11" stroke="{TEAL}" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <circle cx="10" cy="11" r="4" fill="{BG_ELEV}" stroke="{GREEN}" stroke-width="1.4"/>
+  <circle cx="36" cy="11" r="4" fill="{BG_ELEV}" stroke="{AMBER}" stroke-width="1.4"/>
+  <circle class="flt" cx="64" cy="11" r="4" fill="{GREEN}"/>
+  <circle class="pg" style="animation-delay:2.1s" cx="64" cy="11" r="4" fill="none" stroke="{RED}" stroke-width="1"/>
+</g>"""
+    if slug == "veriwrite":
+        # Document Scan Beam sweeping across minimal sentence lines
+        return f"""
+<g transform="translate(162 23)">
+  <rect x="0" y="1" width="58" height="2.6" rx="1.3" fill="#2c3e50"/>
+  <rect x="0" y="6.8" width="46" height="2.6" rx="1.3" fill="{BLUE}" fill-opacity="0.75"/>
+  <rect x="0" y="12.6" width="54" height="2.6" rx="1.3" fill="#2c3e50"/>
+  <rect x="0" y="18.4" width="38" height="2.6" rx="1.3" fill="{BLUE}" fill-opacity="0.5"/>
+  <rect class="scl" x="0" y="-1" width="2.2" height="23" rx="1.1" fill="{BLUE}"/>
+</g>"""
+    return ""
+
+
 def repo_card(idx, name, tag, desc_lines, stack, lang, lang_color, accent, right_meta,
               title_size=20, delay=0.2):
     h = 248
     left = 4 * idx
     right = 8 - 4 * idx
+    slug = name.lower()
     desc_svg = "".join(
         f'<text x="22" y="{98 + i * 19}" font-family="{SANS}" font-size="13.5" fill="{INK_BODY}">{escape(line)}</text>'
         for i, line in enumerate(desc_lines)
@@ -492,14 +695,16 @@ def repo_card(idx, name, tag, desc_lines, stack, lang, lang_color, accent, right
 </defs>
 <g clip-path="url(#rc-{idx})">
   <rect width="{TILE_W:.3f}" height="{h}" fill="{BG}"/>
-  <rect width="{TILE_W:.3f}" height="3" fill="{accent}" opacity="0.9"/>
+  <rect width="{TILE_W:.3f}" height="3" fill="{accent}" opacity="0.88"/>
+  <rect class="bm" style="animation-delay:{idx * 1.4:.2f}s" x="0" y="0" width="90" height="3" fill="#ffffff" opacity="0.55"/>
   <rect class="sh" style="animation-delay:{delay + 1.2:.2f}s" x="0" y="-20" width="84" height="{h + 40}" fill="url(#gl-{idx})" transform="translate(-280 0)"/>
 </g>
 <rect x="0.5" y="0.5" width="{TILE_W - 1:.3f}" height="{h - 1}" rx="14" fill="none" stroke="{BORDER}" stroke-width="1"/>
 
 <g class="r" {d(delay)}>
-  <rect x="22" y="29" width="7" height="7" rx="2" fill="{accent}"/>
+  <rect class="live" style="animation-delay:{idx * 0.4:.2f}s" x="22" y="29" width="7" height="7" rx="2" fill="{accent}"/>
   <text x="36" y="36.5" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{MUTED}">{escape(tag)}</text>
+  {project_widget(slug)}
   <text class="nu" x="{TILE_W - 22:.1f}" y="38" text-anchor="end" font-family="{MONO}" font-size="14" fill="{accent}">&#8599;</text>
 
   <text x="22" y="69" font-family="{SANS}" font-weight="600" font-size="{title_size}" letter-spacing="-0.4" fill="{INK}">{escape(name)}</text>
@@ -516,7 +721,7 @@ def repo_card(idx, name, tag, desc_lines, stack, lang, lang_color, accent, right
 </g>
 """
     write(
-        f"repo-{name.lower()}.svg",
+        f"repo-{slug}.svg",
         svg_wrap(
             TILE_W,
             h,
@@ -529,18 +734,33 @@ def repo_card(idx, name, tag, desc_lines, stack, lang, lang_color, accent, right
     )
 
 
-# ---- 5 · Coming Soon Card (SakshyaVerify, no link) ---------------------------
+# ---- 5 · Coming Soon Card (SakshyaVerify: marching-ants blueprint) -----------
 def coming_soon_card():
     h = 88
     body = f"""
-<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="1"/>
-<rect x="8" y="8" width="{W - 16}" height="{h - 16}" rx="9" fill="none" stroke="{BORDER_DASH}" stroke-width="1" stroke-dasharray="6 5"/>
+<defs>
+  <clipPath id="sk-clip"><rect width="{W}" height="{h}" rx="14"/></clipPath>
+  <linearGradient id="sk-scan" x1="0" x2="1">
+    <stop offset="0" stop-color="{SLATE}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{SLATE}" stop-opacity="0.06"/>
+    <stop offset="1" stop-color="{SLATE}" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g clip-path="url(#sk-clip)">
+  <rect width="{W}" height="{h}" fill="{BG}"/>
+  <rect class="scan" x="0" y="0" width="160" height="{h}" fill="url(#sk-scan)"/>
+</g>
+<rect x="0.5" y="0.5" width="{W - 1}" height="{h - 1}" rx="14" fill="none" stroke="{BORDER}" stroke-width="1"/>
+<rect class="ants" x="8" y="8" width="{W - 16}" height="{h - 16}" rx="9" fill="none" stroke="{BORDER_DASH}" stroke-width="1.1" stroke-dasharray="6 5"/>
 <g class="r" {d(0.2)}>
   <rect class="live" x="28" y="40" width="8" height="8" rx="2" fill="{SLATE}"/>
   <text x="48" y="40" font-family="{SANS}" font-weight="600" font-size="18.5" letter-spacing="-0.3" fill="{INK}">SakshyaVerify</text>
   <text x="48" y="60" font-family="{MONO}" font-size="12" fill="{MUTED}">Not public yet  ·  Repository details will be linked once released</text>
-  <rect x="{W - 150}" y="29" width="122" height="30" rx="15" fill="{BG_SUBTLE}" stroke="{BORDER_DASH}" stroke-width="1"/>
-  <text x="{W - 89}" y="48" text-anchor="middle" font-family="{MONO}" font-size="11.5" letter-spacing="0.8" fill="{SLATE}">COMING SOON</text>
+  <rect x="{W - 166}" y="29" width="138" height="30" rx="15" fill="{BG_SUBTLE}" stroke="{BORDER_DASH}" stroke-width="1"/>
+  <text x="{W - 110}" y="48" text-anchor="middle" font-family="{MONO}" font-size="11.2" letter-spacing="0.8" fill="{SLATE}">COMING SOON</text>
+  <circle class="dw" style="animation-delay:0.0s" cx="{W - 56}" cy="44" r="1.8" fill="{SLATE}"/>
+  <circle class="dw" style="animation-delay:0.25s" cx="{W - 49}" cy="44" r="1.8" fill="{SLATE}"/>
+  <circle class="dw" style="animation-delay:0.5s" cx="{W - 42}" cy="44" r="1.8" fill="{SLATE}"/>
 </g>
 """
     write(
