@@ -1,24 +1,42 @@
 name: Update profile art
+
+# Refreshes the contribution data, heatmap SVG, and animated README cards daily
+# from GitHub's public unauthenticated contributions page (no token needed).
+
 "on":
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
+
 permissions:
   contents: write
+
 jobs:
   heatmap:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests==2.32.3 beautifulsoup4==4.12.3
-      - run: python scripts/fetch_contributions.py
-      - run: python scripts/render_heatmap_svg.py
-      - uses: stefanzweifel/git-auto-commit-action@v5
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch real contribution data (no token needed)
+        run: python scripts/fetch_contributions.py
+
+      - name: Render contribution heatmap SVG
+        run: python scripts/render_heatmap_svg.py
+
+      - name: Render animated profile cards (hero, activity, projects, titles)
+        run: python scripts/render_readme_cards.py
+
+      - name: Commit updated art
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh contribution graph [skip ci]"
-          file_pattern: "data/contributions.json contrib-heatmap.svg"
+          commit_message: "chore: refresh contribution graph and cards [skip ci]"
+          file_pattern: "data/contributions.json contrib-heatmap.svg cards/*.svg"
